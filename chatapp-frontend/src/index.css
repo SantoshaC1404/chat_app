@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Core palette */
+  --bg-primary: #0d0e14;
+  --bg-secondary: #13151f;
+  --bg-tertiary: #1a1d2e;
+  --bg-elevated: #1f2235;
+  --bg-hover: #252840;
+
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.1);
+  --border-strong: rgba(255,255,255,0.18);
+
+  /* Accent - electric violet-blue */
+  --accent: #6c63ff;
+  --accent-bright: #8b83ff;
+  --accent-dim: rgba(108,99,255,0.15);
+  --accent-glow: rgba(108,99,255,0.35);
+
+  /* Online / status */
+  --online: #22c55e;
+  --typing: #f59e0b;
+
+  /* Text */
+  --text-primary: #f0f0f8;
+  --text-secondary: #9499c0;
+  --text-muted: #5c6080;
+
+  /* Message bubbles */
+  --bubble-out: #6c63ff;
+  --bubble-out-text: #ffffff;
+  --bubble-in: #1f2235;
+  --bubble-in-text: #f0f0f8;
+
+  /* Sidebar */
+  --sidebar-width: 300px;
+  --profile-width: 280px;
+
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Focus rings ──────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Typing animation ─────────────────────── */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.typing-dot { animation: typing-dot 1.4s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Message appear animation ─────────────── */
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-animate { animation: msg-in 0.22s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Pulse online ─────────────────────────── */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+.pulse-online { animation: pulse-ring 2s ease-in-out infinite; }
+
+/* ── Shimmer for loading ───────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-hover) 50%, var(--bg-elevated) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Slide in sidebar item ────────────────── */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slide-in 0.25s ease both; }
+
+/* ── Glass card ───────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ── Gradient text ────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-bright), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Send button hover glow ───────────────── */
+.send-btn {
+  background: var(--accent);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+.send-btn:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.send-btn:active { transform: scale(0.94); }
+
+/* ── Sidebar conversation item ─────────────── */
+.conv-item {
+  transition: background 0.15s, transform 0.1s;
+  cursor: pointer;
+}
+.conv-item:hover { background: var(--bg-hover); }
+.conv-item:active { transform: scale(0.99); }
+.conv-item.active { background: var(--accent-dim); border-left: 2px solid var(--accent); }
+
+/* ── Input field ──────────────────────────── */
+.msg-input {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.msg-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+  outline: none;
+}
+.msg-input::placeholder { color: var(--text-muted); }
+
+/* ── Join page card ───────────────────────── */
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.join-card { animation: card-rise 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Avatar ring ──────────────────────────── */
+.avatar-ring {
+  ring: 2px solid var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent);
+}
